@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOT PANEL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app" dir="rtl">
+    <header class="topbar">
+      <div class="brand">
+        <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="bot-badge">BOT</div>
+        <div>
+          <h1 id="t-title">پەنێلێ بۆتی</h1>
+          <p class="sub" id="t-subtitle">کۆنترۆڵا سێرڤەری ب 4 زمانان</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn" id="loginBtn" href="#">Login Discord</a>
+        <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="bad" data-dir="rtl">☀️ بادینی</button>
+      <button class="lang-btn" data-lang="sor" data-dir="rtl">☀️ سۆرانی</button>
+      <button class="lang-btn" data-lang="kmr" data-dir="ltr">☀️ Kurmancî</button>
+      <button class="lang-btn" data-lang="de" data-dir="ltr">🇩🇪 Deutsch</button>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <button class="nav-btn active" data-tab="servers" id="nav-servers">سێرڤەرێن من</button>
+        <button class="nav-btn" data-tab="info" id="nav-info">ئینفۆیا سێرڤەری</button>
+        <button class="nav-btn" data-tab="bot" id="nav-bot">سێتینگێن بۆتی</button>
+        <button class="nav-btn" data-tab="modules" id="nav-modules">Welcome / Auto-Mod / Level</button>
+        <button class="nav-btn" data-tab="logs" id="nav-logs">لۆگس (25 Logs)</button>
+        <button class="nav-btn" data-tab="cv" id="nav-cv">فورما CV</button>
+      </aside>
+
+      <main class="main">
+        <section class="card server-bar" id="tab-servers">
+          <div class="server-picker">
+            <label for="serverSelect" id="t-select-server">سێرڤەرێ هەلبژارتی</label>
+            <select id="serverSelect">
+              <option value="demo-1">VEX E-SPORT (Demo)</option>
+              <option value="demo-2">دژه تيرور (Demo)</option>
+            </select>
+          </div>
+          <div class="status-pill">
+            <span class="dot"></span>
+            <span id="t-online">ئۆنلاین:</span>
+            <strong id="onlineCount">128</strong>
+          </div>
+        </section>
+
+        <section class="card hide" id="tab-info">
+          <h2 id="t-info-title">ئینفۆیا سێرڤەری</h2>
+          <div class="stats-grid">
+            <div class="stat">Members: <strong id="st-members">-</strong></div>
+            <div class="stat">Online: <strong id="st-online">-</strong></div>
+            <div class="stat">Categories: <strong id="st-cats">-</strong></div>
+            <div class="stat">Text Channels: <strong id="st-text">-</strong></div>
+            <div class="stat">Voice Channels: <strong id="st-voice">-</strong></div>
+            <div class="stat">Roles: <strong id="st-roles">-</strong></div>
+          </div>
+        </section>
+
+        <section class="card hide" id="tab-bot">
+          <h2 id="t-bot-title">سێتینگێن بۆتی</h2>
+          <form id="botForm" class="form">
+            <label>
+              <span id="t-nick">ناڤێ بۆتی د سێرڤەری دا</span>
+              <input id="botNick" type="text" placeholder="Bot Nickname" />
+            </label>
+            <label>
+              <span id="t-prefix">پێرفێکس (Prefix)</span>
+              <input id="botPrefix" type="text" value="!" maxlength="5" />
+            </label>
+            <label>
+              <span id="t-logch">چەنالێ لۆگان (ID)</span>
+              <input id="logChannelId" type="text" placeholder="123456789012345678" />
+            </label>
+            <label class="toggle">
+              <input id="antiLink" type="checkbox" checked />
+              <span id="t-antilink">ڕێگرییا لینک (Anti-Link)</span>
+            </label>
+            <button class="btn" type="submit" id="t-save-bot">Save</button>
+          </form>
+        </section>
+
+        <section class="card hide" id="tab-modules">
+          <h2 id="t-mod-title">Welcome / Auto-Mod / Level / Ticket / Giveaway</h2>
+          <form id="modulesForm" class="form">
+            <label>
+              <span>Welcome Image URL</span>
+              <input id="welcomeImg" type="url" placeholder="https://..." />
+            </label>
+            <label>
+              <span>Auto-Role ID</span>
+              <input id="autoRole" type="text" placeholder="Role ID" />
+            </label>
+            <label>
+              <span>Embed Message</span>
+              <input id="embedMsg" type="text" placeholder="Welcome message" />
+            </label>
+            <button class="btn" type="submit">Save Modules</button>
+          </form>
+        </section>
+
+        <section class="card hide" id="tab-logs">
+          <h2>لۆگس (25 Logs — Channel ID)</h2>
+          <div class="logs-grid" id="logsContainer"></div>
+          <button class="btn" id="saveLogsBtn" type="button">Save All Logs</button>
+        </section>
+
+        <section class="card hide" id="tab-cv">
+          <h2 id="t-cv-title">فورما CV</h2>
+          <form id="cvForm" class="form">
+            <div class="row-2">
+              <label><span>ناڤ *</span><input id="cvName" required /></label>
+              <label><span>عەمر *</span><input id="cvAge" type="number" required /></label>
+            </div>
+            <div class="row-2">
+              <label><span>جهـ *</span><input id="cvLoc" required /></label>
+              <label><span>مۆبایل</span><input id="cvPhone" /></label>
+            </div>
+            <div class="row-2">
+              <label><span>تێلێگرام</span><input id="cvTg" /></label>
+              <label><span>سناپ</span><input id="cvSnap" /></label>
+            </div>
+            <button class="btn secondary" type="submit">هنارتنا CV</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Preview / API Output</h2>
+          <pre id="output">Ready.</pre>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
